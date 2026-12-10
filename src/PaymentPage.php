@@ -65,11 +65,12 @@ class PaymentPage
      */
     public function getUrl(Payment $payment): string
     {
+        $params = $this->sanitizeParams($payment->getParams());
         return sprintf(
             self::PAYMENT_URL_PATTERN,
             $this->baseUrl,
-            http_build_query($payment->getParams()),
-            urlencode($this->signatureHandler->sign($payment->getParams()))
+            http_build_query($params),
+            urlencode($this->signatureHandler->sign($params))
         );
     }
 
@@ -81,10 +82,33 @@ class PaymentPage
      */
     public function getValidationUrl(Payment $payment): string
     {
+        $params = $this->sanitizeParams($payment->getParams());
         return sprintf(
             self::VALIDATOR_URL_PATTERN,
             $this->apiUrl,
-            http_build_query($payment->getParams())
+            http_build_query($params)
         );
+    }
+
+    private function sanitizeParams(array $params): array
+    {
+        $result = [];
+        $semicolon = ';';
+
+        foreach ($params as $key => $value) {
+            if (is_string($key)) {
+                $key = str_replace($semicolon, '', $key);
+            }
+
+            if (is_array($value)) {
+                $value = $this->sanitizeParams($value);
+            } elseif (is_string($value)) {
+                $value = str_replace($semicolon, '', $value);
+            }
+
+            $result[$key] = $value;
+        }
+
+        return $result;
     }
 }
