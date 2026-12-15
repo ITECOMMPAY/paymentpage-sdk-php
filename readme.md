@@ -4,6 +4,9 @@
 [![Test Coverage](https://api.codeclimate.com/v1/badges/13f0385331642461cba7/test_coverage)](https://codeclimate.com/github/ITECOMMPAY/paymentpage_sdk/test_coverage)
 [![Maintainability](https://api.codeclimate.com/v1/badges/13f0385331642461cba7/maintainability)](https://codeclimate.com/github/ITECOMMPAY/paymentpage_sdk/maintainability)
 
+> ⚠️ **DEPRECATED**: This package is no longer maintained.
+> Please migrate to [ecommpay/sdk-php](https://github.com/ITECOMMPAY/sdk-php).
+
 This is a set of libraries in the PHP language to ease integration of your service
 with the EcommPay Payment Page.
 
